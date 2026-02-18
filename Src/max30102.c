@@ -63,6 +63,40 @@ MAX30102_Status MAX30102_SetInterruptTemperature(MAX30102_t *dev, bool enable) {
     return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_ENABLE_B, MAX30102_INT_TEMP_RDY, enable);
 }
 
+uint8_t MAX30102_GetDieTempInteger(MAX30102_t *dev) {
+    uint8_t temperature;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_TEMPERATURE_DATA_INT, &temperature);
+    return temperature;
+}
+
+uint8_t MAX30102_GetDieTempFraction(MAX30102_t *dev) {
+    uint8_t frac;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_TEMPERATURE_DATA_FRAC, MAX30102_START_TEMP_FRAC, (MAX30102_START_TEMP_FRAC - MAX30102_STOP_TEMP_FRAC), &frac);
+    return frac;
+}
+
+uint8_t MAX30102_GetDieTempConfig(MAX30102_t *dev) {
+    uint8_t status;
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_TEMP_CONFIG, MAX30102_TC_TEMP_EN, &status);
+    return status;
+}
+
+uint8_t MAX30102_GetProximityInterruptThreshold(MAX30102_t *dev) {
+    uint8_t threshold;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_PROX_INT_THRESH, &threshold);
+    return threshold;
+}
+
+MAX30102_Status MAX30102_SetProximityInterruptThreshold(MAX30102_t *dev, uint8_t threshold) {
+    return (MAX30102_Status)I2C_WriteByte(dev->I2Cx, dev->address, MAX30102_REG_PROX_INT_THRESH, threshold);
+}
+
+uint8_t MAX30102_GetRevisionID(MAX30102_t *dev) {
+    uint8_t revision;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_REVISION_ID, &revision);
+    return revision;
+}
+
 uint8_t MAX30102_GetPartID(MAX30102_t *dev) {
     uint8_t id;
     I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_PART_ID, &id);

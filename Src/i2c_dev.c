@@ -12,12 +12,38 @@ HAL_StatusTypeDef I2C_ReadBit(I2C_HandleTypeDef *I2Cx, uint8_t addr, uint8_t reg
     return status;
 }
 
+inline HAL_StatusTypeDef I2C_ReadBits(I2C_HandleTypeDef *I2Cx, uint8_t dev_addr, uint8_t reg_addr, uint8_t bit_start, uint8_t length, uint8_t *data) {
+    uint8_t b;
+    HAL_StatusTypeDef status = HAL_I2C_Mem_Read(I2Cx, dev_addr, reg_addr, 1, &b, 1, HAL_MAX_DELAY);
+    if (status == HAL_OK) {
+        uint8_t mask = ((1 << length) - 1) << (bit_start - length + 1);
+        b &= mask;
+        b >>= (bit_start - length + 1);
+        *data = b;
+    }
+    return status;
+}
+
 HAL_StatusTypeDef I2C_WriteBit(I2C_HandleTypeDef *I2Cx, uint8_t addr, uint8_t reg, uint8_t bit_num, uint8_t val_bin) {
     uint8_t b;
     HAL_StatusTypeDef status = HAL_I2C_Mem_Read(I2Cx, ((addr << 1) | 1), reg, 1, &b, 1, 10);
     if (status == HAL_OK) {
         b = (val_bin != 0) ? (b | (1 << bit_num)) : (b & ~(1 << bit_num));
         status = HAL_I2C_Mem_Write(I2Cx, (addr << 1), reg, 1, &b, 1, 10);
+    }
+    return status;
+}
+
+inline HAL_StatusTypeDef I2C_WriteBits(I2C_HandleTypeDef *I2Cx, uint8_t dev_addr, uint8_t reg_addr, uint8_t bit_start, uint8_t length, uint8_t data) {
+    uint8_t b;
+    HAL_StatusTypeDef status = HAL_I2C_Mem_Read(I2Cx, dev_addr, reg_addr, 1, &b, 1, HAL_MAX_DELAY);
+    if (status == HAL_OK) {
+        uint8_t mask = ((1 << length) - 1) << (bit_start - length + 1);
+        data <<= (bit_start - length + 1);
+        data &= mask;
+        b &= ~(mask);
+        b |= data;
+        status = HAL_I2C_Mem_Write(I2Cx, dev_addr, reg_addr, 1, &b, 1, HAL_MAX_DELAY);
     }
     return status;
 }

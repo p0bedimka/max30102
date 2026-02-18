@@ -48,13 +48,19 @@ uint8_t MAX30102_GetFIFOCount(MAX30102_t *dev);
 
 uint8_t MAX30102_GetFIFOCounterOverflow(MAX30102_t *dev);
 
-uint32_t MAX30102_GetProximityInterruptThreshold(MAX30102_t *dev);
+// REG_TEMPERATURE_DATA_INT
+uint8_t MAX30102_GetDieTempInteger(MAX30102_t *dev);
+// REG_TEMPERATURE_DATA_FRAC
+uint8_t MAX30102_GetDieTempFraction(MAX30102_t *dev);
+// REG_TEMP_CONFIG
+uint8_t MAX30102_GetDieTempConfig(MAX30102_t *dev);
 
 // REG_PROX_INT_THRESH
-MAX30102_Status MAX30102_SetProximityInterruptThreshold(MAX30102_t *dev, uint32_t threshold);
+uint8_t MAX30102_GetProximityInterruptThreshold(MAX30102_t *dev);
+MAX30102_Status MAX30102_SetProximityInterruptThreshold(MAX30102_t *dev, uint8_t threshold);
 
 // REG_REVISION_ID
-uint32_t MAX30102_GetRevisionID(MAX30102_t *dev);
+uint8_t MAX30102_GetRevisionID(MAX30102_t *dev);
 
 // REG_PART_ID
 uint8_t MAX30102_GetPartID(MAX30102_t *dev);

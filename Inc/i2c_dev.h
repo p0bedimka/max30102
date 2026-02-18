@@ -9,7 +9,11 @@
 
 HAL_StatusTypeDef I2C_ReadBit(I2C_HandleTypeDef *I2Cx, uint8_t addr, uint8_t reg, uint8_t num_bin, uint8_t *p_bin);
 
+HAL_StatusTypeDef I2C_ReadBits(I2C_HandleTypeDef *I2Cx, uint8_t addr, uint8_t reg, uint8_t bit_start,  uint8_t length, uint8_t *p_bin);
+
 HAL_StatusTypeDef I2C_WriteBit(I2C_HandleTypeDef *I2Cx, uint8_t addr, uint8_t reg, uint8_t num_bin, uint8_t val_bin);
+
+HAL_StatusTypeDef I2C_WriteBits(I2C_HandleTypeDef *I2Cx, uint8_t addr, uint8_t reg, uint8_t bit_start,  uint8_t length, uint8_t val_bin);
 
 HAL_StatusTypeDef I2C_ReadByte(I2C_HandleTypeDef *I2Cx, uint8_t adders, uint8_t reg, uint8_t *p_byte);
 

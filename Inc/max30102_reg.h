@@ -122,10 +122,12 @@ typedef enum {
 #define MAX30102_REG_TEMPERATURE_DATA_INT       0x1F
 // Temperature fractional part register
 #define MAX30102_REG_TEMPERATURE_DATA_FRAC      0x20
+#define MAX30102_START_TEMP_FRAC                3
+#define MAX30102_STOP_TEMP_FRAC                 0
 
 //Temperature emable
 #define MAX30102_REG_TEMP_CONFIG				0x21
-#define MAX30102_TC_TEMP_EN						(1 << 0)
+#define MAX30102_TC_TEMP_EN						0
 
 #define MAX30102_REG_PROX_INT_THRESH            0x30
 
