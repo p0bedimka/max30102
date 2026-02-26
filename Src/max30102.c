@@ -9,58 +9,92 @@
 
 uint8_t MAX30102_GetIntFIFOAlFull(MAX30102_t *dev) {
     uint8_t status;
-    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_STATUS_A, MAX30102_INT_A_FULL, &status);
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INT_STATUS_A, MAX30102_NB_INT_A_FULL, &status);
     return status;
 }
 
 uint8_t MAX30102_GetIntFIFODataRdy(MAX30102_t *dev) {
     uint8_t status;
-    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_STATUS_A, MAX30102_INT_PPG_RDY, &status);
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INT_STATUS_A, MAX30102_NB_INT_PPG_RDY, &status);
     return status;
 }
 
 uint8_t MAX30102_GetIntALCOVF(MAX30102_t *dev) {
     uint8_t status;
-    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_STATUS_A, MAX30102_INT_ALC_OVF, &status);
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INT_STATUS_A, MAX30102_NB_INT_ALC_OVF, &status);
     return status;
 }
 
 uint8_t MAX30102_GetIntProxInt(MAX30102_t *dev) {
     uint8_t status;
-    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_STATUS_A, MAX30102_INT_PROX_INT, &status);
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INT_STATUS_A, MAX30102_NB_INT_PROX_INT, &status);
     return status;
 }
 
 uint8_t MAX30102_GetIntPwrRdy(MAX30102_t *dev) {
     uint8_t status;
-    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_STATUS_A, MAX30102_INT_PWR_RDY, &status);
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INT_STATUS_A, MAX30102_NB_INT_PWR_RDY, &status);
     return status;
 }
 
 uint8_t MAX30102_GetInterruptTemperature(MAX30102_t *dev) {
     uint8_t status;
-    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_STATUS_B, MAX30102_INT_TEMP_RDY, &status);
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_INT_STATUS_B, MAX30102_NB_INT_TEMP_RDY, &status);
     return status;
 }
 
 MAX30102_Status MAX30102_SetIntFIFOAlFull(MAX30102_t *dev, bool enable) {
-    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_ENABLE_A, MAX30102_INT_A_FULL, enable);
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INT_ENABLE_A, MAX30102_NB_INT_A_FULL, enable);
 }
 
 MAX30102_Status MAX30102_SetIntFIFODataRdy(MAX30102_t *dev, bool enable) {
-    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_ENABLE_A, MAX30102_INT_PPG_RDY, enable);
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INT_ENABLE_A, MAX30102_NB_INT_PPG_RDY, enable);
 }
 
 MAX30102_Status MAX30102_SetIntALCOVF(MAX30102_t *dev, bool enable) {
-    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_ENABLE_A, MAX30102_INT_ALC_OVF, enable);
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INT_ENABLE_A, MAX30102_NB_INT_ALC_OVF, enable);
 }
 
 MAX30102_Status MAX30102_SetIntProxInt(MAX30102_t *dev, bool enable) {
-    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_ENABLE_A, MAX30102_INT_PROX_INT, enable);
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INT_ENABLE_A, MAX30102_NB_INT_PROX_INT, enable);
 }
 
 MAX30102_Status MAX30102_SetInterruptTemperature(MAX30102_t *dev, bool enable) {
-    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INTERRUPT_ENABLE_B, MAX30102_INT_TEMP_RDY, enable);
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INT_ENABLE_B, MAX30102_NB_INT_TEMP_RDY, enable);
+}
+
+MAX30102_SMP_AVE MAX30102_GetFIFOConfigSmpAve(MAX30102_t *dev) {
+    uint8_t smp_ave;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_FIFO_CONFIG, MAX30102_SB_SMP_AVE, MAX30102_CB_SMP_AVE,  &smp_ave);
+    return (MAX30102_SMP_AVE)smp_ave;
+}
+
+uint8_t MAX30102_GetFIFOConfigRolFull(MAX30102_t *dev) {
+    uint8_t status;
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_FIFO_CONFIG, MAX30102_NB_FIFO_ROLLOVER_EN, &status);
+    return status;
+}
+
+MAX30102_Status MAX30102_SetFIFOConfigRolFull(MAX30102_t *dev, uint8_t status) {
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_FIFO_CONFIG, MAX30102_NB_FIFO_ROLLOVER_EN, status);
+}
+
+MAX30102_Status MAX30102_SetShutdownControl(MAX30102_t *dev, bool enable) {
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_NB_SHDN, enable);
+}
+
+MAX30102_Status MAX30102_Reset(MAX30102_t *dev) {
+    return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_NB_RESET, 1);
+}
+
+MAX30102_Mode_t MAX30102_GetMode(MAX30102_t *dev) {
+    uint8_t mode;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_SB_MODE, MAX30102_CB_MODE, &mode);
+    return (MAX30102_Mode_t)mode;
+}
+
+MAX30102_Status MAX30102_SetMode(MAX30102_t *dev, MAX30102_Mode_t mode) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_SB_MODE, MAX30102_CB_MODE, (uint8_t)mode);
 }
 
 uint8_t MAX30102_GetDieTempInteger(MAX30102_t *dev) {
@@ -71,13 +105,13 @@ uint8_t MAX30102_GetDieTempInteger(MAX30102_t *dev) {
 
 uint8_t MAX30102_GetDieTempFraction(MAX30102_t *dev) {
     uint8_t frac;
-    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_TEMPERATURE_DATA_FRAC, MAX30102_START_TEMP_FRAC, (MAX30102_START_TEMP_FRAC - MAX30102_STOP_TEMP_FRAC), &frac);
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_TEMPERATURE_DATA_FRAC, MAX30102_SB_TEMP_FRAC, MAX30102_CB_TEMP_FRAC, &frac);
     return frac;
 }
 
 uint8_t MAX30102_GetDieTempConfig(MAX30102_t *dev) {
     uint8_t status;
-    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_TEMP_CONFIG, MAX30102_TC_TEMP_EN, &status);
+    I2C_ReadBit(dev->I2Cx, dev->address, MAX30102_REG_TEMP_CONFIG, MAX30102_NB_TEMP_EN, &status);
     return status;
 }
 

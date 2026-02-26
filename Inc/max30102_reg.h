@@ -6,71 +6,55 @@
 #define MAX30102_REG_H
 
 // Interrupt status register (RO)
-#define MAX30102_REG_INTERRUPT_STATUS_A         0x00
+#define MAX30102_REG_INT_STATUS_A               0x00
 
 // Interrupt enable register E1
-#define MAX30102_REG_INTERRUPT_ENABLE_A         0x02
-#define MAX30102_INT_PWR_RDY                    0
-#define MAX30102_INT_PROX_INT                   4
-#define MAX30102_INT_ALC_OVF                    5
-#define MAX30102_INT_PPG_RDY                    6
-#define MAX30102_INT_A_FULL                     7
+#define MAX30102_REG_INT_ENABLE_A               0x02
+#define MAX30102_NB_INT_PWR_RDY                 0
+#define MAX30102_NB_INT_PROX_INT                4
+#define MAX30102_NB_INT_ALC_OVF                 5
+#define MAX30102_NB_INT_PPG_RDY                 6
+#define MAX30102_NB_INT_A_FULL                  7
 
 // Interrupt status register (R1)
-#define MAX30102_REG_INTERRUPT_STATUS_B         0x01
+#define MAX30102_REG_INT_STATUS_B               0x01
 
 // Interrupt enable register E2
-#define MAX30102_REG_INTERRUPT_ENABLE_B         0x03
-#define MAX30102_INT_TEMP_RDY                   1
+#define MAX30102_REG_INT_ENABLE_B               0x03
+#define MAX30102_NB_INT_TEMP_RDY                1
 
-// FIFO control and data registers
-#define MAX30102_REG_FIFO_WRITE_POINTER         0x04
-#define MAX30102_REG_FIFO_OVERFLOW_COUNTER      0x05
-#define MAX30102_REG_FIFO_READ_POINTER          0x06
-#define MAX30102_REG_FIFO_DATA                  0x07  // Burst read does not autoincrement addr
+// FIFO data registers
+#define MAX30102_REG_FIFO_RD_PTR                0x04
+#define MAX30102_SB_FIFO_RD_PTR                 4                                                       // Starting data byte (MSB)
+#define MAX30102_FB_FIFO_RD_PTR                 0                                                       // Final data byte (MSB)
+#define MAX30102_СB_FIFO_RD_PTR                 (MAX30102_SB_FIFO_RD_PTR - MAX30102_FB_FIFO_RD_PTR + 1) // Count of bytes of data
+#define MAX30102_REG_FIFO_OVF_CNT               0x05
+#define MAX30102_SB_FIFO_OVF_CNT                4
+#define MAX30102_FB_FIFO_OVF_CNT                0
+#define MAX30102_CB_FIFO_OVF_CNT                (MAX30102_SB_FIFO_OVF_CNT - MAX30102_FB_FIFO_OVF_CNT + 1)
+#define MAX30102_REG_FIFO_WD_PTR                0x06
+#define MAX30102_SB_FIFO_WD_PTR                 4
+#define MAX30102_FB_FIFO_WD_PTR                 0
+#define MAX30102_CB_FIFO_WD_PTR                 (MAX30102_SB_FIFO_WD_PTR - MAX30102_FB_FIFO_WD_PTR + 1)
+#define MAX30102_REG_FIFO_DATA                  0x07
 
 //FIFO config registers
 #define MAX30102_REG_FIFO_CONFIG                0x08
-#define MAX30102_FC_FIFO_ROLLOVER_EN			(1 << 4)
-
-typedef enum {
-    MAX30102_FC_FIFO_A_FULL_0					= 0x0,
-    MAX30102_FC_FIFO_A_FULL_1					= 0x1,
-    MAX30102_FC_FIFO_A_FULL_2					= 0x2,
-    MAX30102_FC_FIFO_A_FULL_3					= 0x3,
-    MAX30102_FC_FIFO_A_FULL_4					= 0x4,
-    MAX30102_FC_FIFO_A_FULL_5					= 0x5,
-    MAX30102_FC_FIFO_A_FULL_6					= 0x6,
-    MAX30102_FC_FIFO_A_FULL_7					= 0x7,
-    MAX30102_FC_FIFO_A_FULL_8					= 0x8,
-    MAX30102_FC_FIFO_A_FULL_9					= 0x9,
-    MAX30102_FC_FIFO_A_FULL_10					= 0xA,
-    MAX30102_FC_FIFO_A_FULL_11					= 0xB,
-    MAX30102_FC_FIFO_A_FULL_12					= 0xC,
-    MAX30102_FC_FIFO_A_FULL_15					= 0xF,
-    MAX30102_FC_FIFO_A_FULL_13					= 0xD,
-    MAX30102_FC_FIFO_A_FULL_14					= 0xE
-} FIFO_A_FULL;
-
-typedef enum {
-    MAX30102_SMP_AVE_1							= 0x0,
-    MAX30102_SMP_AVE_2							= 0x1,
-    MAX30102_SMP_AVE_4							= 0x2,
-    MAX30102_SMP_AVE_8							= 0x3,
-    MAX30102_SMP_AVE_16							= 0x4,
-    MAX30102_SMP_AVE_32							= 0x5
-} SampleAverage;
+#define MAX30102_SB_SMP_AVE                     7
+#define MAX30102_FB_SMP_AVE                     5
+#define MAX30102_CB_SMP_AVE                     (MAX30102_SB_SMP_AVE - MAX30102_FB_SMP_AVE + 1)
+#define MAX30102_NB_FIFO_ROLLOVER_EN			4
+#define MAX30102_SB_FIFO_A_FULL                 3
+#define MAX30102_FB_FIFO_A_FULL			        0
+#define MAX30102_CB_FIFO_A_FULL				    (MAX30102_SB_FIFO_A_FULL - MAX30102_FB_FIFO_A_FULL + 1)
 
 // Mode Configuration register
-#define MAX30102_REG_MODE_CONFIGURATION         0x09
-#define MAX30102_MC_RESET                       (1 << 6)
-#define MAX30102_MC_SHDN                        (1 << 7)
-
-typedef enum {
-    MAX30102_MODE_HRONLY    					= 0x02,
-    MAX30102_MODE_SPO2_HR   					= 0x03,
-    MAX30102_MODE_MULTI   						= 0x07
-} MAX30102_Mode_t;
+#define MAX30102_REG_MODE_CONFIG                0x09
+#define MAX30102_NB_SHDN                        7
+#define MAX30102_NB_RESET                       6
+#define MAX30102_SB_MODE                        2
+#define MAX30102_FB_MODE                        0
+#define MAX30102_CB_MODE                        (MAX30102_SB_MODE - MAX30102_FB_MODE + 1)
 
 // SpO2 Configuration register
 // Check tables 8 and 9, p19 of the MAX30102 datasheet to see the permissible
@@ -122,12 +106,13 @@ typedef enum {
 #define MAX30102_REG_TEMPERATURE_DATA_INT       0x1F
 // Temperature fractional part register
 #define MAX30102_REG_TEMPERATURE_DATA_FRAC      0x20
-#define MAX30102_START_TEMP_FRAC                3
-#define MAX30102_STOP_TEMP_FRAC                 0
+#define MAX30102_SB_TEMP_FRAC                   3
+#define MAX30102_FB_TEMP_FRAC                   0
+#define MAX30102_CB_TEMP_FRAC                   (MAX30102_SB_TEMP_FRAC - MAX30102_FB_TEMP_FRAC + 1)
 
 //Temperature emable
 #define MAX30102_REG_TEMP_CONFIG				0x21
-#define MAX30102_TC_TEMP_EN						0
+#define MAX30102_NB_TEMP_EN						0
 
 #define MAX30102_REG_PROX_INT_THRESH            0x30
 
