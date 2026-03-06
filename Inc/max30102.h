@@ -120,6 +120,85 @@ MAX30102_Mode_t MAX30102_GetMode(MAX30102_t *dev);
 
 MAX30102_Status MAX30102_SetMode(MAX30102_t *dev, MAX30102_Mode_t mode);
 
+// REG_SPO2_CONFIG
+typedef enum {
+    MAX30102_ADCRange_2048						= 0x0,
+    MAX30102_ADCRange_4096						= 0x1,
+    MAX30102_ADCRange_8192						= 0x2,
+    MAX30102_ADCRange_16384						= 0x3,
+} ADCRange;
+
+ADCRange MAX30102_GetSPO2Range(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetSPO2Range(MAX30102_t *dev, ADCRange range);
+
+typedef enum {
+    MAX30102_SAM_PRATE_50HZ      				= 0x00,
+    MAX30102_SAM_PRATE_100HZ     				= 0x01,
+    MAX30102_SAM_PRATE_200HZ     				= 0x02,
+    MAX30102_SAM_PRATE_400HZ    				= 0x03,
+    MAX30102_SAM_PRATE_800HZ     				= 0x04,
+    MAX30102_SAM_PRATE_1000HZ     				= 0x06,
+    MAX30102_SAM_PRATE_1600HZ     				= 0x06,
+    MAX30102_SAM_PRATE_3200HZ    				= 0x07
+} SampleRate;
+
+ADCRange MAX30102_GetSPO2SampleRate(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetSPO2SampleRate(MAX30102_t *dev, SampleRate sr);
+
+typedef enum {
+    MAX30102_SPC_PW_69US_15BITS    				= 0x00,
+    MAX30102_SPC_PW_118US_16BITS   				= 0x01,
+    MAX30102_SPC_PW_215US_17BITS    			= 0x02,
+    MAX30102_SPC_PW_411US_18BITS   				= 0x03
+} LedPulseWidth;
+
+ADCRange MAX30102_GetLedPulseWidth(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetLedPulseWidth(MAX30102_t *dev, LedPulseWidth pw);
+
+// REG_LED_RED_PA
+uint8_t MAX30102_GetLedRedPulseAmplitude(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetLedRedPulseAmplitude(MAX30102_t *dev, uint8_t amplitude);
+
+// REG_LED_IR_PA
+uint8_t MAX30102_GetLedIrPulseAmplitude(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetLedIrPulseAmplitude(MAX30102_t *dev, uint8_t amplitude);
+
+// REG_PROX_MODE_LED_PA
+uint8_t MAX30102_GetProximityModeLedPulseAmplitude(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetProximityModeLedPulseAmplitude(MAX30102_t *dev, uint8_t amplitude);
+
+// REG_MULTI_LED_CTRL_1AND2
+typedef enum {
+    MAX30102_SLOT_SETTING_OFF					= 0x0,
+    MAX30102_SLOT_SETTING_RED					= 0x1,
+    MAX30102_SLOT_SETTING_IR					= 0x2,
+    MAX30102_SLOT_SETTING_RED_PILOT             = 0x5,
+    MAX30102_SLOT_SETTING_IR_PILOT				= 0x6
+} SlotSetting;
+
+SlotSetting MAX30102_GetSlot1Setting(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetSlot1Setting(MAX30102_t *dev, SlotSetting setting);
+
+SlotSetting MAX30102_GetSlot2Setting(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetSlot2Setting(MAX30102_t *dev, SlotSetting setting);
+
+// REG_MULTI_LED_CTRL_3AND4
+SlotSetting MAX30102_GetSlot3Setting(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetSlot3Setting(MAX30102_t *dev, SlotSetting setting);
+
+SlotSetting MAX30102_GetSlot4Setting(MAX30102_t *dev);
+
+MAX30102_Status MAX30102_SetSlot4Setting(MAX30102_t *dev, SlotSetting setting);
+
 // REG_TEMPERATURE_DATA_INT
 uint8_t MAX30102_GetDieTempInteger(MAX30102_t *dev);
 

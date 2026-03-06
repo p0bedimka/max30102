@@ -59,48 +59,38 @@
 // SpO2 Configuration register
 // Check tables 8 and 9, p19 of the MAX30102 datasheet to see the permissible
 // combinations of sampling rates and pulse widths
-#define MAX30102_REG_SPO2_CONFIGURATION         0x0A
-
-typedef enum {
-    MAX30102_ADCRange_2048						= 0x0,
-    MAX30102_ADCRange_4096						= 0x1,
-    MAX30102_ADCRange_8192						= 0x2,
-    MAX30102_ADCRange_16384						= 0x3,
-} ADCRange;
-
-typedef enum {
-    MAX30102_SAM_PRATE_50HZ      				= 0x00,
-    MAX30102_SAM_PRATE_100HZ     				= 0x01,
-    MAX30102_SAM_PRATE_200HZ     				= 0x02,
-    MAX30102_SAM_PRATE_400HZ    				= 0x03,
-    MAX30102_SAM_PRATE_800HZ     				= 0x04,
-    MAX30102_SAM_PRATE_1000HZ     				= 0x06,
-    MAX30102_SAM_PRATE_1600HZ     				= 0x06,
-    MAX30102_SAM_PRATE_3200HZ    				= 0x07
-} SamplingRate;
-
-typedef enum {
-    MAX30102_SPC_PW_69US_15BITS    				= 0x00,
-    MAX30102_SPC_PW_118US_16BITS   				= 0x01,
-    MAX30102_SPC_PW_215US_17BITS    			= 0x02,
-    MAX30102_SPC_PW_411US_18BITS   				= 0x03
-} LEDPulseWidth;
+#define MAX30102_REG_SPO2_CONFIG                0x0A
+#define MAX30102_SB_SPO2_ADC_RG				    6
+#define MAX30102_FB_SPO2_ADC_RG				    5
+#define MAX30102_CB_SPO2_ADC_RG				    (MAX30102_SB_SPO2_ADC_RG - MAX30102_FB_SPO2_ADC_RG + 1)
+#define MAX30102_SB_SPO2_SR                     4
+#define MAX30102_FB_SPO2_SR                     2
+#define MAX30102_CB_SPO2_SR                     (MAX30102_SB_SPO2_SR - MAX30102_FB_SPO2_SR + 1)
+#define MAX30102_SB_LED_PW                      1
+#define MAX30102_FB_LED_PW                      0
+#define MAX30102_CB_LED_PW                      (MAX30102_SB_LED_PW - MAX30102_FB_LED_PW + 1)
 
 // LED Configuration registers
 #define MAX30102_REG_LED_RED_PA          		0x0C
 #define MAX30102_REG_LED_IR_PA           		0x0D
 
-#define RES_PROXIMITY_MODE_LED_PLUSE_AMPLITUDE  0x10
+#define MAX30102_REG_PROX_MODE_LED_PA           0x10
 
 // Multi LED Mode Control registers, refer page 21 of datasheet
 #define MAX30102_REG_MULTI_LED_CTRL_1AND2		0x11
+#define MAX30102_SB_SLOT2                       6
+#define MAX30102_FB_SLOT2                       4
+#define MAX30102_CB_SLOT2                       (MAX30102_SB_SLOT2 - MAX30102_FB_SLOT2 + 1)
+#define MAX30102_SB_SLOT1                       2
+#define MAX30102_FB_SLOT1                       0
+#define MAX30102_CB_SLOT1                       (MAX30102_SB_SLOT1 - MAX30102_FB_SLOT1 + 1)
 #define MAX30102_REG_MULTI_LED_CTRL_3AND4		0x12
-
-typedef enum {
-    MAX30102_SLOT_SETTING_OFF					= 0x0,
-    MAX30102_SLOT_SETTING_RED					= 0x1,
-    MAX30102_SLOT_SETTING_IR					= 0x1
-} SlotSetting;
+#define MAX30102_SB_SLOT4                       6
+#define MAX30102_FB_SLOT4                       4
+#define MAX30102_CB_SLOT4                       (MAX30102_SB_SLOT4 - MAX30102_FB_SLOT4 + 1)
+#define MAX30102_SB_SLOT3                       2
+#define MAX30102_FB_SLOT3                       0
+#define MAX30102_CB_SLOT3                       (MAX30102_SB_SLOT4 - MAX30102_FB_SLOT4 + 1)
 
 // Temperature integer part register
 #define MAX30102_REG_TEMPERATURE_DATA_INT       0x1F

@@ -97,6 +97,36 @@ MAX30102_Status MAX30102_SetMode(MAX30102_t *dev, MAX30102_Mode_t mode) {
     return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_SB_MODE, MAX30102_CB_MODE, (uint8_t)mode);
 }
 
+ADCRange MAX30102_GetSPO2Range(MAX30102_t *dev) {
+    uint8_t range;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_SB_MODE, MAX30102_CB_MODE, &range);
+    return (ADCRange)range;
+}
+
+MAX30102_Status MAX30102_SetSPO2Range(MAX30102_t *dev, ADCRange range) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_SPO2_CONFIG, MAX30102_SB_SPO2_ADC_RG, MAX30102_CB_SPO2_ADC_RG,  (uint8_t)range);
+}
+
+ADCRange MAX30102_GetSPO2SampleRate(MAX30102_t *dev) {
+    uint8_t sr;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_SPO2_CONFIG, MAX30102_SB_SPO2_SR, MAX30102_CB_SPO2_SR,  &sr);
+    return (ADCRange)sr;
+}
+
+MAX30102_Status MAX30102_SetSPO2SampleRate(MAX30102_t *dev, SampleRate sr) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_SPO2_CONFIG, MAX30102_SB_SPO2_SR, MAX30102_CB_SPO2_SR,  (uint8_t)sr);
+}
+
+ADCRange MAX30102_GetLedPulseWidth(MAX30102_t *dev) {
+    uint8_t pw;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_SPO2_CONFIG, MAX30102_SB_LED_PW, MAX30102_CB_LED_PW,  &pw);
+    return (ADCRange)pw;
+}
+
+MAX30102_Status MAX30102_SetLedPulseWidth(MAX30102_t *dev, LedPulseWidth pw) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_SPO2_CONFIG, MAX30102_SB_LED_PW, MAX30102_CB_LED_PW,  (uint8_t)pw);
+}
+
 uint8_t MAX30102_GetDieTempInteger(MAX30102_t *dev) {
     uint8_t temperature;
     I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_TEMPERATURE_DATA_INT, &temperature);
