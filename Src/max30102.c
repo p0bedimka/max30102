@@ -59,6 +59,36 @@ MAX30102_Status MAX30102_SetIntProxInt(MAX30102_t *dev, bool enable) {
     return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INT_ENABLE_A, MAX30102_NB_INT_PROX_INT, enable);
 }
 
+uint8_t MAX30102_GetFIFOWritePtr(MAX30102_t *dev) {
+    uint8_t wr;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_FIFO_WD_PTR, &wr);
+    return wr;
+}
+
+MAX30102_Status MAX30102_SetFIFOWritePtr(MAX30102_t *dev, uint8_t value) {
+    return (MAX30102_Status)I2C_WriteByte(dev->I2Cx, dev->address, MAX30102_REG_FIFO_WD_PTR, value);
+}
+
+uint8_t MAX30102_GetFIFOCountOverflow(MAX30102_t *dev) {
+    uint8_t cnt_ovf;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_FIFO_OVF_CNT, &cnt_ovf);
+    return cnt_ovf;
+}
+
+MAX30102_Status MAX30102_SetFIFOCountOverflow(MAX30102_t *dev, uint8_t value) {
+    return (MAX30102_Status)I2C_WriteByte(dev->I2Cx, dev->address, MAX30102_REG_FIFO_OVF_CNT, value);
+}
+
+uint8_t MAX30102_GetFIFOReadPtr(MAX30102_t *dev) {
+    uint8_t rd;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_FIFO_RD_PTR, &rd);
+    return rd;
+}
+
+MAX30102_Status MAX30102_SetFIFOReadPtr(MAX30102_t *dev, uint8_t value) {
+    return (MAX30102_Status)I2C_WriteByte(dev->I2Cx, dev->address, MAX30102_REG_FIFO_RD_PTR, value);
+}
+
 MAX30102_Status MAX30102_SetInterruptTemperature(MAX30102_t *dev, bool enable) {
     return (MAX30102_Status)I2C_WriteBit(dev->I2Cx, dev->address, MAX30102_REG_INT_ENABLE_B, MAX30102_NB_INT_TEMP_RDY, enable);
 }
@@ -67,6 +97,11 @@ MAX30102_SMP_AVE MAX30102_GetFIFOConfigSmpAve(MAX30102_t *dev) {
     uint8_t smp_ave;
     I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_FIFO_CONFIG, MAX30102_SB_SMP_AVE, MAX30102_CB_SMP_AVE,  &smp_ave);
     return (MAX30102_SMP_AVE)smp_ave;
+}
+
+
+MAX30102_Status MAX30102_SetFIFOConfigSmpAve(MAX30102_t *dev, MAX30102_SMP_AVE smp_ave) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_FIFO_CONFIG, MAX30102_SB_SMP_AVE, MAX30102_CB_SMP_AVE,  smp_ave);
 }
 
 uint8_t MAX30102_GetFIFOConfigRolFull(MAX30102_t *dev) {
@@ -94,7 +129,21 @@ MAX30102_Mode_t MAX30102_GetMode(MAX30102_t *dev) {
 }
 
 MAX30102_Status MAX30102_SetMode(MAX30102_t *dev, MAX30102_Mode_t mode) {
-    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_SB_MODE, MAX30102_CB_MODE, (uint8_t)mode);
+    MAX30102_Status status = (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MODE_CONFIG, MAX30102_SB_MODE, MAX30102_CB_MODE, (uint8_t) mode);
+    if (status == MAX30102_SUCCESS) {
+        switch (mode) {
+            case MAX30102_MODE_HRONLY:
+                dev->active_leds = 1;
+                break;
+            case MAX30102_MODE_SPO2_HR:
+                dev->active_leds = 2;
+                break;
+            default:
+                dev->active_leds = 0;
+                break;
+        }
+    }
+    return status;
 }
 
 ADCRange MAX30102_GetSPO2Range(MAX30102_t *dev) {
@@ -125,6 +174,77 @@ ADCRange MAX30102_GetLedPulseWidth(MAX30102_t *dev) {
 
 MAX30102_Status MAX30102_SetLedPulseWidth(MAX30102_t *dev, LedPulseWidth pw) {
     return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_SPO2_CONFIG, MAX30102_SB_LED_PW, MAX30102_CB_LED_PW,  (uint8_t)pw);
+}
+
+uint8_t MAX30102_GetLedRedPulseAmplitude(MAX30102_t *dev) {
+    uint8_t amplitude;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_LED_RED_PA, &amplitude);
+    return amplitude;
+}
+
+MAX30102_Status MAX30102_SetLedRedPulseAmplitude(MAX30102_t *dev, uint8_t amplitude) {
+    return (MAX30102_Status)I2C_WriteByte(dev->I2Cx, dev->address, MAX30102_REG_LED_RED_PA, amplitude);
+}
+
+uint8_t MAX30102_GetLedIrPulseAmplitude(MAX30102_t *dev) {
+    uint8_t amplitude;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_LED_IR_PA, &amplitude);
+    return amplitude;
+}
+
+MAX30102_Status MAX30102_SetLedIrPulseAmplitude(MAX30102_t *dev, uint8_t amplitude) {
+    return (MAX30102_Status)I2C_WriteByte(dev->I2Cx, dev->address, MAX30102_REG_LED_IR_PA, amplitude);
+}
+
+uint8_t MAX30102_GetProximityModeLedPulseAmplitude(MAX30102_t *dev) {
+    uint8_t amplitude;
+    I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_PROX_MODE_LED_PA, &amplitude);
+    return amplitude;
+}
+
+MAX30102_Status MAX30102_SetProximityModeLedPulseAmplitude(MAX30102_t *dev, uint8_t amplitude) {
+    return (MAX30102_Status)I2C_WriteByte(dev->I2Cx, dev->address, MAX30102_REG_PROX_MODE_LED_PA, amplitude);
+}
+
+SlotSetting MAX30102_GetSlot1Setting(MAX30102_t *dev) {
+    uint8_t setting;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_1AND2, MAX30102_SB_SLOT1, MAX30102_CB_SLOT1, &setting);
+    return (SlotSetting)setting;
+}
+
+MAX30102_Status MAX30102_SetSlot1Setting(MAX30102_t *dev, SlotSetting setting) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_1AND2, MAX30102_SB_SLOT1, MAX30102_CB_SLOT1, setting);
+}
+
+SlotSetting MAX30102_GetSlot2Setting(MAX30102_t *dev) {
+    uint8_t setting;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_1AND2, MAX30102_SB_SLOT2, MAX30102_CB_SLOT2, &setting);
+    return (SlotSetting)setting;
+}
+
+MAX30102_Status MAX30102_SetSlot2Setting(MAX30102_t *dev, SlotSetting setting) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_1AND2, MAX30102_SB_SLOT2, MAX30102_CB_SLOT2, setting);
+}
+
+// REG_MULTI_LED_CTRL_3AND4
+SlotSetting MAX30102_GetSlot3Setting(MAX30102_t *dev) {
+    uint8_t setting;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_3AND4, MAX30102_SB_SLOT3, MAX30102_CB_SLOT3, &setting);
+    return (SlotSetting)setting;
+}
+
+MAX30102_Status MAX30102_SetSlot3Setting(MAX30102_t *dev, SlotSetting setting) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_3AND4, MAX30102_SB_SLOT3, MAX30102_CB_SLOT3, setting);
+}
+
+SlotSetting MAX30102_GetSlot4Setting(MAX30102_t *dev) {
+    uint8_t setting;
+    I2C_ReadBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_3AND4, MAX30102_SB_SLOT4, MAX30102_CB_SLOT4, &setting);
+    return (SlotSetting)setting;
+}
+
+MAX30102_Status MAX30102_SetSlot4Setting(MAX30102_t *dev, SlotSetting setting) {
+    return (MAX30102_Status)I2C_WriteBits(dev->I2Cx, dev->address, MAX30102_REG_MULTI_LED_CTRL_3AND4, MAX30102_SB_SLOT4, MAX30102_CB_SLOT4, setting);
 }
 
 uint8_t MAX30102_GetDieTempInteger(MAX30102_t *dev) {
@@ -165,4 +285,31 @@ uint8_t MAX30102_GetPartID(MAX30102_t *dev) {
     uint8_t id;
     I2C_ReadByte(dev->I2Cx, dev->address, MAX30102_REG_PART_ID, &id);
     return id;
+}
+
+bool MAX30102_ReadFIFOData(MAX30102_t *dev) {
+    const uint8_t rd_ptr = MAX30102_GetFIFOReadPtr(dev);
+    const uint8_t wr_ptr = MAX30102_GetFIFOWritePtr(dev);
+
+    const uint16_t cnt_samples = wr_ptr - rd_ptr;
+
+    if (cnt_samples > 0) {
+        MAX30102_SetFIFOReadPtr(dev, (wr_ptr - 2));
+
+        uint8_t temp_data[6];
+
+        I2C_ReadBytes(dev->I2Cx, dev->address, MAX30102_REG_FIFO_DATA, dev->active_leds * 3, temp_data);
+        dev->record.red = (((uint32_t)temp_data[0]) << 16 | ((uint32_t)temp_data[1]) << 8 | temp_data[2]) & 0x3FFFF;
+        dev->record.ir = (((uint32_t)temp_data[3]) << 16 | ((uint32_t)temp_data[4]) << 8 | temp_data[5]) & 0x3FFFF;
+    }
+
+    return (bool)cnt_samples;
+}
+
+uint32_t MAX30102_GetRed(MAX30102_t *dev) {
+    return dev->record.red;
+}
+
+uint32_t MAX30102_GetIR(MAX30102_t *dev) {
+    return dev->record.ir;
 }

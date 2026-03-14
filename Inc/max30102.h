@@ -21,6 +21,13 @@ typedef enum {
 typedef struct {
     I2C_HandleTypeDef *I2Cx;
     uint8_t address;
+
+    uint8_t active_leds;
+
+    struct Record {
+        uint32_t red;
+        uint32_t ir;
+    } record;
 } MAX30102_t;
 
 // REG_INTERRUPT_STATUS_1
@@ -112,8 +119,7 @@ MAX30102_Status MAX30102_Reset(MAX30102_t *dev);
 
 typedef enum {
     MAX30102_MODE_HRONLY  = 0x02,
-    MAX30102_MODE_SPO2_HR = 0x03,
-    MAX30102_MODE_MULTI   = 0x07
+    MAX30102_MODE_SPO2_HR = 0x03
 } MAX30102_Mode_t;
 
 MAX30102_Mode_t MAX30102_GetMode(MAX30102_t *dev);
@@ -218,5 +224,11 @@ uint8_t MAX30102_GetRevisionID(MAX30102_t *dev);
 
 // REG_PART_ID
 uint8_t MAX30102_GetPartID(MAX30102_t *dev);
+
+bool MAX30102_ReadFIFOData(MAX30102_t *dev);
+
+uint32_t MAX30102_GetRed(MAX30102_t *dev);
+
+uint32_t MAX30102_GetIR(MAX30102_t *dev);
 
 #endif
